@@ -1,0 +1,100 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-sans: 'Plus Jakarta Sans', sans-serif;
+    --font-display: 'Outfit', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+
+    /* Sleek Deep Dark Enterprise Theme */
+    --background: 240 6% 6%;
+    --foreground: 0 0% 98%;
+
+    --card: 240 6% 9%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 240 6% 9%;
+    --popover-foreground: 0 0% 98%;
+
+    /* Electric Purple / Indigo */
+    --primary: 252 82% 67%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 240 5% 15%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 240 5% 15%;
+    --muted-foreground: 240 5% 65%;
+
+    /* Cyan Accent */
+    --accent: 190 90% 50%;
+    --accent-foreground: 0 0% 10%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 240 5% 18%;
+    --input: 240 5% 15%;
+    --ring: 252 82% 67%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 240 6% 4%;
+    --sidebar-foreground: 240 5% 75%;
+    --sidebar-primary: 252 82% 67%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 5% 12%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 240 5% 12%;
+    --sidebar-ring: 252 82% 67%;
+  }
+
+  /* Force dark mode styling */
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-primary/30 selection:text-primary-foreground;
+    font-family: var(--font-sans);
+    color-scheme: dark;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    @apply tracking-tight font-semibold;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent;
+  }
+  
+  .glass-panel {
+    @apply bg-background/80 backdrop-blur-md border border-white/5 shadow-2xl;
+  }
+  
+  .terminal-scrollbar::-webkit-scrollbar {
+    width: 8px;
+  }
+  .terminal-scrollbar::-webkit-scrollbar-track {
+    @apply bg-black/50 rounded-r-lg;
+  }
+  .terminal-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-white/20 rounded-full border-2 border-black/50;
+  }
+  .terminal-scrollbar::-webkit-scrollbar-thumb:hover {
+    @apply bg-white/30;
+  }
+
+  /* Pulse animation for active states */
+  .animate-pulse-glow {
+    animation: pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+  
+  @keyframes pulse-glow {
+    0%, 100% { opacity: 1; box-shadow: 0 0 15px var(--tw-shadow-color); }
+    50% { opacity: .7; box-shadow: 0 0 5px var(--tw-shadow-color); }
+  }
+}
